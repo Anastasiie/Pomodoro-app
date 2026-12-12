@@ -1,0 +1,5 @@
+{
+  "appId": "com.student.pomodoro",
+  "appName": "Pomodoro Timer",
+  "webDir": "dist"
+}

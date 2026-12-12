@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #fff;
+  background: #d9534f; /* робота - червоний */
+  transition: background 0.4s;
+  /* відступи під системні панелі телефона */
+  padding-top: env(safe-area-inset-top);
+}
+
+body[data-phase='short'] {
+  background: #2e9e6b; /* коротка перерва - зелений */
+}
+
+body[data-phase='long'] {
+  background: #3b7ddd; /* довга перерва - синій */
+}
+
+#app {
+  padding: 24px 20px 90px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.screen {
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 8px 0 20px;
+}
+
+/* ---- Кільце з таймером ---- */
+.ring-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 0 auto;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg,
+.ring-fg {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring-bg {
+  stroke: rgba(255, 255, 255, 0.25);
+}
+
+.ring-fg {
+  stroke: #fff;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+.time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  opacity: 0.85;
+  margin: 18px 0;
+}
+
+/* ---- Кнопки ---- */
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 12px 18px;
+  font-size: 1rem;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+}
+
+.btn.main {
+  background: #fff;
+  color: #333;
+  font-weight: 700;
+  min-width: 110px;
+}
+
+.btn:active {
+  opacity: 0.7;
+}
+
+.message {
+  min-height: 1.4em;
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+
+.message.error {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.message.ok {
+  font-weight: 600;
+}
+
+/* ---- Форма налаштувань ---- */
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+input[type='number'] {
+  width: 80px;
+  padding: 8px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+label.check {
+  justify-content: flex-start;
+}
+
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Нижня навігація ---- */
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab {
+  flex: 1;
+  padding: 16px 0;
+  font-size: 1rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  border: none;
+}
+
+.tab.active {
+  color: #fff;
+  font-weight: 700;
+  border-top: 3px solid #fff;
+}
